@@ -30,6 +30,7 @@ directories under `work/`; neither overwrites retained results.
 |---|---|
 | `prepare_workspace.py` | Copy final derived artifacts and optional authorized Verified data into ignored `work/` |
 | `verify_results.py` | Recompute saved regression and Judge metrics, including the retained scientific sensitivities |
+| `compare_judge_baselines.py` | Compare rankings and probability errors on matched tasks, and count explicit identification cues in public Pro inputs; see the [inputs and commands](../data/results/judge/README.md) |
 | `run_arrow_grouped.py` | Refit only Arrow Lasso/XGBoost on the saved 55 tasks using 50 base-commit groups at both nested CV levels; write a new directory under `work/` |
 | `fetch_pro_reports.py` | Download and hash-check the nine matched public Pro reports; no model calls |
 | `aggregate_pro_targets.py` | Rebuild the 731 Pro targets from 13 reports, or the matched 381-task nine-report sensitivity with `--traceable-only` |

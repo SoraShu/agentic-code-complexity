@@ -25,6 +25,10 @@ the nine traceable reports on the same 381 tasks. It uses saved outputs and deri
 trained or called. Public original datasets are obtained separately as described in
 [data/README.md](data/README.md).
 
+The [Judge baseline comparison](data/results/judge/README.md) also evaluates
+patch-size rankings, partial rank correlations, XGBoost's pooled Verified
+predictions, and constant success probabilities using saved scores.
+
 `uv run scripts/verify_arrow_selection.py` checks Arrow's 701-PR screening
 snapshot, 100 construction inputs, 73 constructed tasks and 55 oracle passes.
 

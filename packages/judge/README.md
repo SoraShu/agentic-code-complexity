@@ -17,6 +17,12 @@ before the task materials, and sends the system message
 `You output ONLY the single JSON object requested below.`
 Thus the released wrapper is not an exact replay of the early message layout.
 
+Both early sources and the released wrapper put the task ID and repository in
+the user message as `# Task: {instance_id}` and `Repo: {repo}`. No scores from an
+identifier-masked condition are available. The [baseline analysis](../../data/results/judge/README.md)
+counts identifying cues in the public task materials and compares the saved ranks
+after subtracting repository means.
+
 Historical source and run records support the reconstructed shared three-step
 rubric. The retained Verified launch record precedes the later wrapper change;
 complete invocation records for the early Pro and twenty-shot runs were not

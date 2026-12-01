@@ -7,19 +7,27 @@ def is_test_path(path):
     return path.startswith('tests/')
 
 
+def hunk_line_counts(lines):
+    """Count added and deleted hunk content across files, excluding diff headers."""
+    additions = deletions = 0
+    in_hunk = False
+    for line in lines:
+        if line.startswith('diff --git '):
+            in_hunk = False
+        elif line.startswith('@@ '):
+            in_hunk = True
+        elif in_hunk and line.startswith('+'):
+            additions += 1
+        elif in_hunk and line.startswith('-'):
+            deletions += 1
+    return additions, deletions
+
+
 def file_change_counts(files):
     """Count hunk content, retaining changed lines beginning with +++ or ---."""
     rows = []
     for file in files:
-        additions = deletions = 0
-        in_hunk = False
-        for line in file['patch'].splitlines():
-            if line.startswith('@@ '):
-                in_hunk = True
-            elif in_hunk and line.startswith('+'):
-                additions += 1
-            elif in_hunk and line.startswith('-'):
-                deletions += 1
+        additions, deletions = hunk_line_counts(file['patch'].splitlines())
         rows.append({'path': file['path'], 'status': file['status'],
                      'additions': additions, 'deletions': deletions})
     return rows

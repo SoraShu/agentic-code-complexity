@@ -7,6 +7,9 @@ the shared three-step rubric. `published-summary.json` contains the adopted
 regression and Judge aggregates, including Verified, without private per-task
 outcomes. Discarded rubric experiments are not included.
 
+The [Judge baseline comparison](judge/README.md) supplements these aggregates
+with size-based rankings, adjusted correlations and constant-error references.
+
 The main Arrow analysis is `regression/source_only/arrow_oracle_pass/` (55 tasks).
 Its sibling `arrow/` and `arrow_errors_as_failures/` results use the extended
 59-task set; `arrow_oracle_pass_grouped/` holds 50 base-commit groups together.
