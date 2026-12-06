@@ -18,6 +18,12 @@ Verified outcome reports and their task-level derived targets/predictions remain
 the separate private archive. The public Verified feature values do not include
 those outcomes.
 
+The author holds the 73 exported Arrow task bundles separately and can be
+contacted about access to their solver instructions, environments, reference
+solutions and graders. For the Judge, the released rubric and prompt builder
+document the inputs. Complete original per-call messages were not retained;
+see [historical message provenance](../packages/judge/README.md#historical-messages-and-the-released-wrapper).
+
 ## Obtain benchmark tasks
 
 Official sources:

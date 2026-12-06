@@ -49,3 +49,36 @@ The script joins records by task ID and writes aggregate JSON to standard output
   or 10,000 test-patch characters. These use the public benchmark fields.
   Measuring a change in Judge scores from masking identifiers requires a
   separately scored condition.
+
+## Test visibility in the saved Pro explanations
+
+[Response-level labels](pro-test-visibility.csv) record a simple random sample
+of 100 of the 731 zero-shot responses. To recover the sample in draw order
+from this directory with Python:
+
+```python
+import json
+import random
+from pathlib import Path
+
+rows = [json.loads(line) for line in Path("pro-zero-shot.jsonl").read_text().splitlines()]
+sample = random.Random(42).sample(sorted(rows, key=lambda r: r["instance_id"]), 100)
+```
+
+One Codex reviewer coded the rationale and all three sets of reasoning notes.
+The review copy contained draw numbers and explanation text. Task IDs, structured
+score fields and empirical success rates were withheld from that copy. The text
+was kept as written, including any probability mentioned by the judge itself.
+For explicit attributions, the cited guidance was checked against the task's
+evaluation diff. The task outcome data were not used.
+
+| Response label | Decision rule | Count |
+|---|---|---:|
+| `explicit` | The response credits the solver with seeing, reading or running a new or modified grading test, or using its feedback before submission. | 13 |
+| `ambiguous` | The response calls tests visible, provided or informative about the implementation, but leaves unclear who can access them or which tests are meant. | 23 |
+| `no_attribution` | It makes neither claim. Describing grader strictness, an existing repository test, or the solver independently reproducing a failure falls here. | 64 |
+
+Each response has one label. An explicit attribution takes precedence over an
+ambiguous one. The CSV gives a short excerpt for each flagged response. The
+13/100 frequency describes the saved explanations. It does not measure a change
+in predicted success when the prompt is altered.
